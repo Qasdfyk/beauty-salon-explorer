@@ -6,12 +6,10 @@ from typing import List, Optional
 import models, schemas
 from database import engine, get_db
 
-# Create DB tables if they don't exist
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Warsaw Beauty Salon Explorer")
 
-# CORS setup
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
